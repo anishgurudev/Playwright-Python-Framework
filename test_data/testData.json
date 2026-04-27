@@ -1,0 +1,117 @@
+{
+  "_comment": "============================================================",
+  "_description": "Central test data store for all test modules.",
+  "_security": "NEVER put real production credentials here. Use env vars for secrets.",
+  "_usage": "DataUtils.load_json('testData.json') returns this as a Python dict.",
+  "============================================================": "",
+
+  "login": {
+    "_comment": "Login credentials — replace with real test account values",
+
+    "valid_email": "",
+    "_valid_email_note": "Set via ENV: TEST_USER_EMAIL or fill here for local runs",
+
+    "valid_password": "",
+    "_valid_pass_note": "Set via ENV: TEST_USER_PASSWORD — never commit real passwords",
+
+    "invalid_email": "nonexistent_user_xyz@invalid-domain-abc.com",
+    "invalid_password": "WrongPassword_That_Will_Never_Match_999!",
+    "locked_email": "",
+    "_locked_note": "Email of an account that has been locked (for lockout test)"
+  },
+
+  "search": {
+    "_comment": "Search terms and expected outcomes for search tests",
+
+    "valid_terms": [
+      "plates",
+      "wine glasses",
+      "napkins",
+      "cutlery",
+      "bowls"
+    ],
+
+    "no_result_term": "xyzzy_nonexistent_product_zyx_12345_abc",
+    "_no_result_note": "A term guaranteed to return zero results",
+
+    "expected_results": {
+      "plates": {
+        "min_count": 5,
+        "url_contains": "plates"
+      },
+      "wine glasses": {
+        "min_count": 3,
+        "url_contains": "wine"
+      }
+    }
+  },
+
+  "homepage": {
+    "_comment": "Expected values for homepage element validation",
+
+    "brand_name": "Restaurantware",
+    "expected_title_keywords": ["Restaurantware", "Restaurant Supply"],
+    "expected_nav_items": ["Dinnerware", "Drinkware", "Flatware"],
+    "expected_footer_links": ["About Us", "Contact", "Privacy Policy"]
+  },
+
+  "product": {
+    "_comment": "Product page test data",
+
+    "test_product_name": "Round Plate",
+    "test_product_keyword": "plate",
+    "expected_price_format": "\\$\\d+\\.\\d{2}",
+    "_price_note": "Regex pattern for USD price validation: $12.99"
+  },
+
+  "newsletter": {
+    "_comment": "Newsletter subscription test data",
+
+    "valid_email": "automation_test_newsletter@mailinator.com",
+    "invalid_email": "not-a-valid-email",
+    "already_subscribed_email": ""
+  },
+
+  "user_profiles": {
+    "_comment": "Different user personas for testing varied states",
+
+    "guest": {
+      "type": "guest",
+      "description": "Unauthenticated browser session"
+    },
+    "new_user": {
+      "type": "registered",
+      "email": "",
+      "password": "",
+      "description": "Freshly registered account with no orders"
+    },
+    "returning_user": {
+      "type": "registered",
+      "email": "",
+      "password": "",
+      "description": "Account with order history"
+    }
+  },
+
+  "urls": {
+    "_comment": "Key URLs for direct navigation (relative paths)",
+
+    "homepage":       "/",
+    "login":          "/login.php",
+    "register":       "/register.php",
+    "cart":           "/cart.php",
+    "account":        "/account.php",
+    "search":         "/search.php?q=",
+    "plates":         "/plates/",
+    "drinkware":      "/drinkware/"
+  },
+
+  "timeouts": {
+    "_comment": "Custom timeouts for specific scenarios (in ms)",
+
+    "otp_wait":          60000,
+    "slow_page_load":    45000,
+    "animation_settle":   1000,
+    "search_results":    10000
+  }
+}

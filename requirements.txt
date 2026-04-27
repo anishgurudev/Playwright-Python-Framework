@@ -1,0 +1,39 @@
+# ============================================================
+# requirements.txt — All project dependencies
+# Equivalent to pom.xml in the Java/Maven framework
+# Install all via: pip install -r requirements.txt
+# Then install browsers: playwright install
+# ============================================================
+
+# Core Playwright library (includes async + sync APIs)
+playwright==1.44.0
+
+# pytest integration for Playwright — provides fixtures like `page`, `browser`, `context`
+pytest-playwright==0.5.0
+
+# pytest itself — the test runner (equivalent to TestNG)
+pytest==8.2.0
+
+# HTML report generation with dynamic naming support
+pytest-html==4.1.1
+
+# Beautiful, rich terminal output during test runs
+pytest-rich==0.1.1
+
+# Run tests in parallel (like TestNG parallel="methods")
+pytest-xdist==3.5.0
+
+# Retry failed tests automatically (like RetryAnalyzer.java)
+pytest-rerunfailures==14.0
+
+# Allure reporting — advanced reports with steps, screenshots, attachments
+allure-pytest==2.13.5
+
+# Loguru — beautiful structured logging (replaces Log4j2)
+loguru==0.7.2
+
+# python-dotenv — load .env files for secrets (API keys, credentials)
+python-dotenv==1.0.1
+
+# configparser — built-in but listed for clarity; reads .properties files
+# (No install needed — part of Python stdlib)

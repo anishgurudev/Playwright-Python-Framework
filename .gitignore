@@ -1,0 +1,63 @@
+# ============================================================
+# .gitignore — Files that should NEVER be committed
+# ============================================================
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# ── Generated Test Artifacts ──────────────────────────────────
+# These are produced by test runs — no need to track in git
+
+# HTML reports (timestamped per run)
+reports/html/
+
+# Failure screenshots
+screenshots/
+
+# Log files
+logs/
+
+# Playwright trace files and videos
+test-results/
+playwright-report/
+reports/videos/
+reports/traces/
+
+# Allure results
+reports/allure/
+
+# ── Secrets / Credentials ─────────────────────────────────────
+# CRITICAL: Never commit these!
+.env
+.env.local
+.env.*.local
+secrets.json
+credentials.json
+
+# ── IDE / OS Files ────────────────────────────────────────────
+.idea/
+.vscode/
+*.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# ── Playwright Browsers (large binaries) ──────────────────────
+# Browsers are installed via: playwright install
+# Don't commit the browser binaries
+~/.cache/ms-playwright/
+
+# ── Note: Keep these dirs (just not their contents) ──────────
+# reports/.gitkeep
+# screenshots/.gitkeep
+# logs/.gitkeep
