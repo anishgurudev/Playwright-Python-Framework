@@ -160,70 +160,7 @@ def pytest_html_report_title(report):
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-# SECTION 3: BROWSER LAUNCH & CONTEXT CONFIGURATION
-#
-# pytest-playwright exposes two special overridable fixtures:
-#
-#   browser_type_launch_args  → passed to browser.launch(**args)
-#   browser_context_args      → passed to browser.new_context(**args)
-#
-# By overriding them here we bridge config.properties (HEADLESS, SLOW_MO,
-# VIEWPORT etc.) into pytest-playwright, which otherwise ignores our file.
-#
-# HEADLESS PRIORITY ORDER:
-#   1. CLI --headed flag          ← highest (user typed it explicitly)
-#   2. config.properties HEADLESS ← our setting
-#   3. playwright default (True)  ← lowest
-# ══════════════════════════════════════════════════════════════════════════════
-
-@pytest.fixture(scope="session")
-def browser_type_launch_args(browser_type_launch_args: dict) -> dict:
-    """
-    Override pytest-playwright's browser launch arguments.
-
-    scope="session" must match pytest-playwright's scope for this fixture.
-
-    Injects:
-      headless → config.properties HEADLESS=true/false
-                 Skipped when --headed is on the CLI (pytest-playwright
-                 already sets headless:False in its own dict in that case).
-      slow_mo  → config.properties SLOW_MO value (ms per action)
-
-    HOW TO SHOW THE BROWSER UI:
-      Option A (one-off):    pytest --headed
-      Option B (permanent):  set HEADLESS=false in config/config.properties
-    """
-    # If --headed was passed, playwright already has headless:False — honour it
-    already_headed = not browser_type_launch_args.get("headless", True)
-    headless = False if already_headed else cfg.is_headless()
-
-    return {
-        **browser_type_launch_args,
-        "headless": headless,
-        "slow_mo":  cfg.get_slow_mo(),
-    }
-
-
-@pytest.fixture(scope="session")
-def browser_context_args(browser_context_args: dict) -> dict:
-    """
-    Override pytest-playwright's browser context arguments.
-
-    A browser context = one isolated incognito-style session per test.
-    We apply viewport size and locale from config.properties here.
-    """
-    viewport = cfg.get_viewport()
-    return {
-        **browser_context_args,
-        "viewport": {"width": viewport["width"], "height": viewport["height"]},
-        "ignore_https_errors": True,
-        "locale":      "en-US",
-        "timezone_id": "America/New_York",
-    }
-
-
-# ══════════════════════════════════════════════════════════════════════════════
-# SECTION 4: PAGE CONFIGURATION HOOK
+# SECTION 3: PAGE CONFIGURATION HOOK
 #
 # pytest-playwright provides the `page` fixture.
 # We CONFIGURE that page (timeouts) via this autouse fixture.
